@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabaña Arroyo del Sauce (dato de ejemplo) — Tu Estadía</title>
+  <meta name="description" content="Web de muestra completa de una cabaña del Delta de Tigre armada por Tu Estadía: fotos, video vertical, precio de ejemplo, servicios, cómo llegar, horarios de lanchas, clima, luna y mapa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #0B4A85;
+      --org: #C63F12;
+      --brown: #8A5A34;
+      --ink: #14202B;
+      --bg: #F1F4F7;
+      --muted: #4A5764;
+      --line: #D5DDE5;
+      --white: #FFFFFF;
+      --note-bg: #FFF3CD;
+      --note-ink: #5C4400;
+      --alert-bg: #FFF4E5;
+      --soft-blue: #E7F0F8;
+      --cta-sub: #CFE4EA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Aviso amarillo superior */
+    .note {
+      background: var(--note-bg);
+      color: var(--note-ink);
+      font-size: 15px;
+      padding: 9px 20px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 1px solid #EBD79A;
+    }
+
+    /* Encabezado blanco con borde de 1px */
+    .top {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .top .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      padding-bottom: 14px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 24px;
+      color: var(--blue);
+      text-decoration: none;
+      line-height: 1.05;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-top: 2px;
+    }
+
+    /* Botones: radio 12px y peso 800 */
+    .btn {
+      display: inline-block;
+      background: var(--org);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 18px;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .btn.alt {
+      background: var(--white);
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      padding: 11px 20px;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #000000;
+      outline-offset: 2px;
+    }
+
+    /* Portada / Hero */
+    .hero {
+      padding: 26px 0 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6.8vw, 66px);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .loc {
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 20px;
+      margin-top: 6px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .ph {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 16px;
+      aspect-ratio: 16 / 8;
+      background: var(--ink);
+      border: 2px solid var(--line);
+      cursor: pointer;
+    }
+
+    .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+      display: block;
+    }
+
+    .ph-cap {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(20, 32, 43, 0.86);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .gal-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .gal-strip figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      border: 2px solid var(--line);
+      background: var(--ink);
+      cursor: pointer;
+    }
+
+    .gal-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gal-strip figcaption {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(20, 32, 43, 0.82);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .gal-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ph {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    /* Grilla principal + lateral fija */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 22px;
+      margin: 26px auto;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .side {
+        order: -1;
+      }
+      .side .card {
+        position: static !important;
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .card + .card {
+      margin-top: 22px;
+    }
+
+    .card h2 {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 14px 0 8px;
+    }
+
+    .lead {
+      font-size: 19px;
+      margin: 0 0 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    .tag-ex {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brown);
+      background: var(--alert-bg);
+      border: 1px solid #E9C7A8;
+      border-radius: 999px;
+      padding: 2px 10px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    /* Fotos y video dentro de tarjeta */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    @media (max-width: 520px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    figure.mcard {
+      margin: 0;
+      background: var(--bg);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    figure.mcard img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    figure.mcard figcaption {
+      padding: 9px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    figure.mcard figcaption span.num {
+      color: var(--brown);
+      font-size: 14px;
+    }
+
+    .missing-box {
+      border: 2px dashed var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      aspect-ratio: 4 / 5;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .missing-box strong {
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .missing-box span {
+      font-size: 16px;
+      font-weight: 600;
+      max-width: 22ch;
+    }
+
+    .video-wrap {
+      margin: 18px 0 14px;
+      padding: 16px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      background: var(--ink);
+      display: block;
+    }
+
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .pgrid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    /* Tablas */
+    .tw {
+      overflow-x: auto;
+    }
+
+    .tw table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tw th, .tw td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 17px;
+    }
+
+    .rules {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 17px;
+    }
+
+    .rules li {
+      margin: 6px 0;
+    }
+
+    .fine {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 6px 0 16px;
+    }
+
+    .lastret {
+      background: var(--alert-bg);
+      border-left: 6px solid var(--org);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 18px;
+    }
+
+    /* Tarjeta lateral fija */
+    .price {
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .price small {
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .side .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .side .btn + .btn {
+      margin-top: 10px;
+    }
+
+    #msg {
+      display: none;
+      margin-top: 12px;
+      background: var(--soft-blue);
+      border: 1px solid #BCD0E4;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    /* Controles interactivos: ruta, clima, luna, mapa, pestañas */
+    .mrow {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .route input, #mdate {
+      font-family: inherit;
+      font-size: 18px;
+      padding: 11px 14px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .route input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .route input:focus-visible, #mdate:focus-visible {
+      outline: 3px solid #000000;
+      outline-offset: 2px;
+    }
+
+    .route .btn {
+      font-size: 17px;
+    }
+
+    .wx {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wx div {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .wx b {
+      display: block;
+      font-size: 19px;
+    }
+
+    .wx span {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .wx {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .moon {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .mbtns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 10px;
+    }
+
+    .mbtns .btn {
+      font-size: 17px;
+      padding: 11px 16px;
+    }
+
+    .gmap iframe {
+      width: 100%;
+      height: 440px;
+      border: 0;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tb {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 17px;
+      border: 2px solid var(--blue);
+      background: var(--white);
+      color: var(--blue);
+      border-radius: 12px;
+      padding: 8px 18px;
+      cursor: pointer;
+    }
+
+    .tb[aria-pressed="true"] {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .tb:focus-visible {
+      outline: 3px solid #000000;
+      outline-offset: 2px;
+    }
+
+    .near {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .near th, .near td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 8px;
+      border-top: 1px solid var(--line);
+      font-size: 17px;
+    }
+
+    .near th {
+      width: 34%;
+      font-weight: 800;
+    }
+
+    /* Banda azul final + redes */
+    .cta {
+      background: var(--blue);
+      color: var(--white);
+      padding: 44px 0;
+      margin-top: 26px;
+    }
+
+    .cta h2 {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 900;
+      max-width: 760px;
+    }
+
+    .cta p {
+      font-size: 20px;
+      color: var(--cta-sub);
+      max-width: 680px;
+      margin: 12px 0;
+    }
+
+    .soc {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .soc a {
+      color: var(--white);
+      text-decoration: none;
+      border: 2px solid var(--white);
+      border-radius: 12px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .soc a:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 2px;
+    }
+
+    footer {
+      padding: 22px 0 36px;
+      color: var(--muted);
+      font-size: 16px;
+      text-align: center;
+      background: var(--bg);
+    }
+
+    footer strong {
+      color: var(--ink);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 32, 43, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 28px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      border: 2px solid var(--white);
+    }
+
+    .lightbox-cap {
+      margin-top: 14px;
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--white);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .top .wrap {
+        flex-wrap: wrap;
+      }
+      .top .btn {
+        font-size: 15px;
+        padding: 11px 14px;
+      }
+      .brand {
+        font-size: 21px;
+      }
+      .card {
+        padding: 24px 18px;
+      }
+      .price {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="note">Web de muestra · Ejemplo ilustrativo - generado con IA: el nombre, el precio, la capacidad y los servicios son datos de ejemplo. Así queda la web propia de una cabaña.</div>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#inicio">
+        Cabaña Arroyo del Sauce
+        <small>Nombre y cabaña: dato de ejemplo</small>
+      </a>
+      <a class="btn" href="https://wa.me/5491130730800?text=Hola%2C%20vi%20la%20muestra%20de%20Caba%C3%B1a%20Arroyo%20del%20Sauce%20en%20Tu%20Estad%C3%ADa." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <h1>Un lugar en el río, para desconectar.</h1>
+      <div class="loc">Arroyo del Sauce (dato de ejemplo), Delta de Tigre</div>
+      <span class="hero-tag">Ejemplo ilustrativo - generado con IA</span>
+      <div class="ph" data-lightbox="img/01-frente-rio.jpg" data-title="Frente desde el río — Ejemplo ilustrativo - generado con IA">
+        <img src="img/01-frente-rio.jpg" alt="Cabaña de madera sobre palafitos frente al río en el Delta de Tigre — Ejemplo ilustrativo - generado con IA">
+        <span class="ph-cap">Ejemplo ilustrativo - generado con IA</span>
+      </div>
+      <div class="gal-strip">
+        <figure data-lightbox="img/02-muelle.jpg" data-title="Muelle privado — Ejemplo ilustrativo - generado con IA">
+          <img src="img/02-muelle.jpg" alt="Muelle privado de madera — Ejemplo ilustrativo - generado con IA">
+          <figcaption>Muelle</figcaption>
+        </figure>
+        <figure data-lightbox="img/03-deck.jpg" data-title="Deck al río — Ejemplo ilustrativo - generado con IA">
+          <img src="img/03-deck.jpg" alt="Deck elevado con sillones — Ejemplo ilustrativo - generado con IA">
+          <figcaption>Deck</figcaption>
+        </figure>
+        <figure data-lightbox="img/05-dormitorio.jpg" data-title="Dormitorio — Ejemplo ilustrativo - generado con IA">
+          <img src="img/05-dormitorio.jpg" alt="Dormitorio cálido con ventana al río — Ejemplo ilustrativo - generado con IA">
+          <figcaption>Dormitorio</figcaption>
+        </figure>
+        <figure data-lightbox="img/06-cocina.jpg" data-title="Cocina equipada — Ejemplo ilustrativo - generado con IA">
+          <img src="img/06-cocina.jpg" alt="Cocina moderna en madera — Ejemplo ilustrativo - generado con IA">
+          <figcaption>Cocina</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap grid">
+    <div>
+      <!-- 1. Sobre la cabaña / Tarjetas de alojamiento -->
+      <section class="card">
+        <h2>Sobre la cabaña <span class="tag-ex">dato de ejemplo</span></h2>
+        <p class="lead">Cabaña inventada de madera sobre palafitos, con muelle privado y deck frente al agua. Pensada para dos personas que buscan silencio, río y aire libre. Se llega en lancha colectiva desde la Estación Fluvial de Tigre.</p>
+        <ul class="chips">
+          <li>Hasta 2 personas (ejemplo)</li>
+          <li>1 habitación (ejemplo)</li>
+          <li>Muelle propio (ejemplo)</li>
+          <li>Deck al río (ejemplo)</li>
+          <li>Cocina equipada (ejemplo)</li>
+          <li>Parrilla (ejemplo)</li>
+          <li>Mascotas consultar (ejemplo)</li>
+          <li>Ropa blanca incluida (ejemplo)</li>
+          <li>Wifi básico (ejemplo)</li>
+          <li>Calefacción (ejemplo)</li>
+        </ul>
+      </section>
+
+      <!-- 2. Fotos y video -->
+      <section class="card" id="fotos-video">
+        <h2>Fotos y video de la cabaña</h2>
+        <p class="lead">Acá se muestran las <strong>5 fotos generadas</strong> y el <strong>video vertical de 23 s</strong> que ya están armados (<em>Ejemplo ilustrativo - generado con IA</em>). En los 3 ambientes que aún no tienen imagen aparece el recuadro punteado.</p>
+
+        <div class="media-grid">
+          <figure class="mcard">
+            <img src="img/01-frente-rio.jpg" alt="Frente desde el río — Ejemplo ilustrativo - generado con IA" data-lightbox="img/01-frente-rio.jpg" data-title="Frente desde el río — Ejemplo ilustrativo - generado con IA">
+            <figcaption><span>Frente desde el río</span><span class="num">01 / 08</span></figcaption>
+          </figure>
+          <figure class="mcard">
+            <img src="img/02-muelle.jpg" alt="Muelle — Ejemplo ilustrativo - generado con IA" data-lightbox="img/02-muelle.jpg" data-title="Muelle — Ejemplo ilustrativo - generado con IA">
+            <figcaption><span>Muelle</span><span class="num">02 / 08</span></figcaption>
+          </figure>
+          <figure class="mcard">
+            <img src="img/03-deck.jpg" alt="Deck — Ejemplo ilustrativo - generado con IA" data-lightbox="img/03-deck.jpg" data-title="Deck — Ejemplo ilustrativo - generado con IA">
+            <figcaption><span>Deck</span><span class="num">03 / 08</span></figcaption>
+          </figure>
+          <figure class="mcard">
+            <div class="missing-box">
+              <strong>Living</strong>
+              <span>Las fotos se suman cuando las manden</span>
+            </div>
+            <figcaption><span>Living</span><span class="num">04 / 08</span></figcaption>
+          </figure>
+          <figure class="mcard">
+            <img src="img/05-dormitorio.jpg" alt="Dormitorio — Ejemplo ilustrativo - generado con IA" data-lightbox="img/05-dormitorio.jpg" data-title="Dormitorio — Ejemplo ilustrativo - generado con IA">
+            <figcaption><span>Dormitorio</span><span class="num">05 / 08</span></figcaption>
+          </figure>
+          <figure class="mcard">
+            <img src="img/06-cocina.jpg" alt="Cocina — Ejemplo ilustrativo - generado con IA" data-lightbox="img/06-cocina.jpg" data-title="Cocina — Ejemplo ilustrativo - generado con IA">
+            <figcaption><span>Cocina</span><span class="num">06 / 08</span></figcaption>
+          </figure>
+          <figure class="mcard">
+            <div class="missing-box">
+              <strong>Parrilla</strong>
+              <span>Las fotos se suman cuando las manden</span>
+            </div>
+            <figcaption><span>Parrilla</span><span class="num">07 / 08</span></figcaption>
+          </figure>
+          <figure class="mcard">
+            <div class="missing-box">
+              <strong>Atardecer</strong>
+              <span>Las fotos se suman cuando las manden</span>
+            </div>
+            <figcaption><span>Atardecer</span><span class="num">08 / 08</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="video-wrap" id="video-muestra">
+          <h3 style="margin:0">Video vertical de muestra (23 s)</h3>
+          <video controls playsinline preload="metadata" poster="img/01-frente-rio.jpg">
+            <source src="video/tuestadia-reel.mp4" type="video/mp4">
+            Tu navegador no soporta video HTML5.
+          </video>
+          <p class="fine" style="margin:0;text-align:center">MP4 vertical 9:16 (1080×1920), movimiento suave, sin música con derechos · <strong>Ejemplo ilustrativo - generado con IA</strong></p>
+        </div>
+
+        <p style="margin:14px 0 10px;font-size:18px">Probá cómo se verían tus propias fotos en esta web:</p>
+        <label class="btn alt" for="pfiles">Elegir fotos para probar</label>
+        <input type="file" id="pfiles" accept="image/*" multiple style="position:absolute;left:-9999px">
+        <p class="fine" id="pnote" style="margin-bottom:10px">Se ven solo en tu pantalla; no se suben a ningún lado.</p>
+        <div class="pgrid" id="pgrid" aria-live="polite"></div>
+      </section>
+
+      <!-- 3. Qué incluye y costos extras -->
+      <section class="card">
+        <h2>Qué incluye y costos extras <span class="tag-ex">dato de ejemplo</span></h2>
+        <div class="tw">
+          <table>
+            <tbody>
+              <tr><th scope="row">Incluido</th><td>Ropa blanca, leña para la parrilla, café, té y tostadas para el primer desayuno.</td></tr>
+              <tr><th scope="row">Wifi</th><td>Alcanza para mensajes, redes y mapas. Una videollamada larga puede cortarse.</td></tr>
+              <tr><th scope="row">Se paga aparte</th><td>El pasaje de la lancha colectiva (SUBE), el estacionamiento en Tigre y la comida.</td></tr>
+              <tr><th scope="row">Limpieza final</th><td>Incluida en el precio.</td></tr>
+              <tr><th scope="row">Basura</th><td>Se lleva a Tigre en la lancha; no hay recolección en el arroyo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine" style="margin-bottom:0">Datos de ejemplo. En tu web van los reales de tu cabaña.</p>
+      </section>
+
+      <!-- 4. Normas de la casa -->
+      <section class="card">
+        <h2>Normas de la casa <span class="tag-ex">dato de ejemplo</span></h2>
+        <ul class="rules">
+          <li>Entrada desde las 14:00 y salida hasta las 11:00.</li>
+          <li>Silencio después de las 23:00.</li>
+        </ul>
+      </section>
+
+      <!-- 5. No es un hotel -->
+      <section class="card">
+        <h2>No es un hotel</h2>
+        <p class="lead">Antes de viajar al Delta conviene saberlo claro para disfrutarlo mejor:</p>
+        <ul class="rules">
+          <li>No hay recepción las 24 horas ni servicio a la habitación.</li>
+          <li>No incluye desayuno buffet ni limpieza diaria durante la estadía.</li>
+          <li>Si te falta algo, no siempre hay un kiosco cerca: traé lo básico y tus medicamentos.</li>
+          <li>La señal de celular y el wifi pueden variar con el clima y el viento.</li>
+          <li>Hay insectos, mosquitos al atardecer y vegetación real: el río es parte de la experiencia.</li>
+          <li>La basura vuelve con vos a Tigre en la lancha.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Cómo llegar desde tu casa -->
+      <section class="card">
+        <h2>Cómo llegar desde tu casa</h2>
+        <p class="lead">Primero vas hasta la Estación Fluvial de Tigre; de ahí sale la lancha colectiva al arroyo de destino (unos 40 minutos, dato de ejemplo). Escribí de dónde salís y te armamos el recorrido.</p>
+        <div class="route">
+          <label for="orig" class="fine" style="display:block;margin:0 0 6px">Tu dirección o ciudad de salida</label>
+          <div class="mrow">
+            <input type="text" id="orig" placeholder="Ej: San Fernando, Buenos Aires" autocomplete="off">
+            <a class="btn" id="rlink" href="https://www.google.com/maps/dir/?api=1&destination=Estaci%C3%B3n+Fluvial+Tigre&travelmode=transit" target="_blank" rel="noopener noreferrer">Abrir recorrido en Google Maps</a>
+          </div>
+          <div class="mrow" style="margin-top:12px">
+            <a class="btn alt" href="https://www.google.com/maps/dir/?api=1&destination=Estaci%C3%B3n+Fluvial+Tigre&travelmode=transit" target="_blank" rel="noopener noreferrer">Cómo llegar desde donde estoy ahora</a>
+            <a class="btn alt" href="https://www.google.com/maps/dir/?api=1&destination=Estaci%C3%B3n+Fluvial+Tigre&travelmode=driving" target="_blank" rel="noopener noreferrer">En auto</a>
+          </div>
+        </div>
+        <ol class="rules" style="margin-top:14px">
+          <li><b>En tren:</b> línea Mitre, ramal Tigre, hasta la terminal Tigre. La estación fluvial queda a pocos minutos a pie.</li>
+          <li><b>En colectivo:</b> varias líneas llegan a Tigre; mirá el recorrido en el botón de arriba.</li>
+          <li><b>En auto:</b> por Panamericana hasta Tigre. Hay estacionamientos cerca de la estación fluvial.</li>
+          <li><b>Dónde dejar el auto:</b> en estacionamientos cerca de la estación fluvial, que cobran por día (consultá el precio al llegar). Conviene dejarlo en uno cubierto y con vigilancia.</li>
+          <li><b>En lancha colectiva:</b> desde la estación fluvial hasta la parada del arroyo. Bajás en el muelle de ejemplo a 300 metros de la cabaña. Al confirmar te mandan la parada exacta y una foto del muelle. Llegá 20 minutos antes.</li>
+        </ol>
+        <p class="fine" style="margin-bottom:0">El recorrido lo calcula tu aplicación de mapas, con el horario de ese día. Verificá antes de salir.</p>
+      </section>
+
+      <!-- 7. Horarios de las lanchas colectivas -->
+      <section class="card">
+        <h2>Horarios de las lanchas colectivas</h2>
+        <p class="fine" style="margin-top:0">Salen de la Estación Fluvial de Tigre (Gral. Mitre al 300). Los horarios cambian según el día, la temporada y la altura del río: confirmá siempre antes de viajar y llegá con margen para no perder la salida.</p>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th>Empresa</th>
+                <th>Teléfono</th>
+                <th>Salidas desde Tigre (ejemplo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Interisleña<br><span class="fine" style="margin:0">Boleterías 3 y 4</span></th>
+                <td>4749-0900</td>
+                <td><b>Lunes a viernes:</b> 8:00, 11:30, 15:00, 18:10.<br><b>Sábados:</b> cada 30 minutos desde las 8:00.<br><b>Domingos:</b> cada 30 minutos desde las 8:00.<br><b>Feriados:</b> como domingo; confirmar.</td>
+              </tr>
+              <tr>
+                <th scope="row">Jilguero<br><span class="fine" style="margin:0">Boletería 2</span></th>
+                <td>4749-0987<br>4731-0281</td>
+                <td><b>Lunes a viernes:</b> 8:00, 12:00, 16:00.<br><b>Sábados y domingos:</b> 8:00, 10:00, 12:00, 16:00.<br><b>Feriados:</b> confirmar. Verano e invierno tienen planillas distintas.</td>
+              </tr>
+              <tr>
+                <th scope="row">Líneas Delta Argentino</th>
+                <td>Consultar en la estación</td>
+                <td><b>Lunes a viernes:</b> 8:30, 13:00, 17:00.<br><b>Sábados, domingos y feriados:</b> confirmar en la estación.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="lastret"><b>Ojo con el último regreso.</b> La última lancha de vuelta sale cerca de las 18:30 en verano (dato de ejemplo). Si la perdés, no hay otra hasta el día siguiente: planificá la vuelta y pedile el horario exacto al dueño.</div>
+        <p class="fine" style="margin-bottom:0">Los horarios de esta tabla son de ejemplo. Los oficiales por línea están en la <a href="https://www.minfra.gba.gob.ar/web/Transporte/Fluvial/LINEA_450.pdf" target="_blank" rel="noopener noreferrer" style="font-weight:800">planilla de la Provincia (línea 450)</a>. Se pagan con SUBE.</p>
+      </section>
+
+      <!-- 8. Clima y Luna -->
+      <section class="card">
+        <h2>Clima</h2>
+        <p class="fine" style="margin-top:0">Clima típico de la zona. Para el pronóstico del día, mirá el Servicio Meteorológico Nacional.</p>
+        <div class="wx">
+          <div><b>Verano</b><span>Cálido y húmedo, 22 a 32 °C. Hay mosquitos al atardecer.</span></div>
+          <div><b>Otoño</b><span>Templado, 12 a 24 °C. Poca gente y mucha calma.</span></div>
+          <div><b>Invierno</b><span>Fresco, 6 a 16 °C. Noches frías: la calefacción sirve.</span></div>
+          <div><b>Primavera</b><span>Agradable, 13 a 26 °C. Buena época para el río.</span></div>
+        </div>
+        <a href="https://www.smn.gob.ar/" target="_blank" rel="noopener noreferrer" style="font-weight:800">Ver pronóstico de hoy (SMN)</a>
+
+        <div class="moon">
+          <h3>La luna el día que alquilás</h3>
+          <label for="mdate" class="fine" style="display:block;margin:6px 0">Elegí tu fecha de llegada</label>
+          <div class="mrow">
+            <input type="date" id="mdate">
+            <svg id="msvg" viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="Fase de la luna">
+              <circle cx="50" cy="50" r="40" fill="#1D2B3A"></circle>
+              <path id="mlit" fill="#F4E9C3"></path>
+            </svg>
+            <div>
+              <b id="mname" style="font-size:22px"></b>
+              <div id="mdesc" style="color:var(--muted)"></div>
+              <div id="mpct" class="fine" style="margin:2px 0 0"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Mapa embebido -->
+      <section class="card">
+        <h2>Mapa</h2>
+        <p class="fine" style="margin-top:0">Tocá un botón y se abre Google Maps con calles, fotos, satélite y reseñas.</p>
+        <div class="mbtns">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n+Fluvial+Tigre" target="_blank" rel="noopener noreferrer">Ver la ubicación en Google Maps</a>
+          <a class="btn alt" href="https://www.google.com/maps/@?api=1&map_action=map&center=-34.4237,-58.5796&zoom=16&basemap=satellite" target="_blank" rel="noopener noreferrer">Vista satelital</a>
+          <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=farmacia+cerca+de+Estaci%C3%B3n+Fluvial+Tigre" target="_blank" rel="noopener noreferrer">Farmacias cerca</a>
+          <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=estacionamiento+cerca+de+Estaci%C3%B3n+Fluvial+Tigre" target="_blank" rel="noopener noreferrer">Estacionamientos</a>
+          <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=supermercado+cerca+de+Estaci%C3%B3n+Fluvial+Tigre" target="_blank" rel="noopener noreferrer">Supermercados y almacenes</a>
+          <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=centro+de+salud+cerca+de+Tigre" target="_blank" rel="noopener noreferrer">Centro de salud</a>
+          <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=cajero+autom%C3%A1tico+cerca+de+Tigre" target="_blank" rel="noopener noreferrer">Cajeros y estaciones de servicio</a>
+        </div>
+        <div class="gmap">
+          <iframe title="Mapa de Google Maps: estación fluvial de Tigre" src="https://www.google.com/maps?q=Estaci%C3%B3n+Fluvial+Tigre&hl=es&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p class="fine" style="margin:8px 0 0">Mapa de Google Maps. En tu web definitiva, el pin marca la ubicación real de tu predio.</p>
+      </section>
+
+      <!-- 10. Qué hay cerca -->
+      <section class="card">
+        <h2>Qué hay cerca</h2>
+        <div class="tabs" role="group" aria-label="Tipo de alojamiento">
+          <button class="tb" type="button" data-t="delta" aria-pressed="true">Cabaña del Delta</button>
+          <button class="tb" type="button" data-t="quinta" aria-pressed="false">Quinta</button>
+        </div>
+        <div id="t-delta">
+          <table class="near">
+            <tbody>
+              <tr><th scope="row">Lancha colectiva</th><td>Parada a 300 m. Cada una o dos horas, según el día. Te pasamos el horario.</td></tr>
+              <tr><th scope="row">Lancha almacenera</th><td>Pasa martes y viernes por el muelle con mercadería, pan y verdura.</td></tr>
+              <tr><th scope="row">Almacén</th><td>A 10 minutos en lancha propia o taxi lancha.</td></tr>
+              <tr><th scope="row">Supermercado y mercado</th><td>En Tigre centro, a unos 40 minutos. Conviene llevar lo básico.</td></tr>
+              <tr><th scope="row">Farmacia</th><td>En Tigre, a unos 40 minutos. Llevá tus medicamentos.</td></tr>
+              <tr><th scope="row">Salud</th><td>Hospital de Tigre. Emergencias: 911 o SAME 107.</td></tr>
+              <tr><th scope="row">Combustible y cajero</th><td>Solo en Tigre. Llevá efectivo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="t-quinta" hidden>
+          <table class="near">
+            <tbody>
+              <tr><th scope="row">Supermercado</th><td>A 8 minutos en auto, por ruta.</td></tr>
+              <tr><th scope="row">Mercado y verdulería</th><td>A 6 minutos en auto.</td></tr>
+              <tr><th scope="row">Farmacia</th><td>A 10 minutos en auto. Hay una de turno en el pueblo.</td></tr>
+              <tr><th scope="row">Salud</th><td>Centro de salud a 12 minutos. Emergencias: 911 o SAME 107.</td></tr>
+              <tr><th scope="row">Estación de servicio y cajero</th><td>A 8 minutos, sobre la ruta.</td></tr>
+              <tr><th scope="row">Cómo llegar</th><td>En auto hasta la puerta. Hay lugar para estacionar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine" style="margin-bottom:0">Distancias y horarios de ejemplo. En tu web van los reales de tu predio.</p>
+      </section>
+
+      <!-- 11. Qué llevar -->
+      <section class="card">
+        <h2>Qué llevar</h2>
+        <ul class="chips">
+          <li>Repelente</li>
+          <li>Ropa de abrigo para la noche</li>
+          <li>Efectivo</li>
+          <li>Tus medicamentos</li>
+          <li>Comida para el primer día</li>
+          <li>Linterna</li>
+          <li>Cargador portátil</li>
+        </ul>
+      </section>
+
+      <!-- 12. Antes de dejar una seña / Cómo reservar -->
+      <section class="card">
+        <h2>Antes de dejar una seña</h2>
+        <p class="lead"><strong>Los precios, la seña, las formas de pago y las devoluciones los define y acuerda cada dueño directamente con quien reserva.</strong></p>
+        <p class="fine" style="margin-top:0">Consejos de seguridad antes de reservar:</p>
+        <ol class="rules">
+          <li>Escribile al dueño por WhatsApp con las fechas y la cantidad de personas.</li>
+          <li>Pedí que te confirmen por escrito disponibilidad, qué incluye y los horarios de entrada y salida.</li>
+          <li>Pedí siempre los detalles acordados y la constancia por escrito antes de enviar dinero.</li>
+          <li>Confirmá cómo llegar, el horario de la lancha, la parada exacta y una foto del muelle.</li>
+        </ol>
+        <div class="lastret" style="margin-bottom:0"><b>Consejo clave:</b> tratá siempre directo con el dueño y no envíes dinero sin confirmación escrita.</div>
+      </section>
+
+      <!-- 13. Créditos -->
+      <section class="card">
+        <h2>Créditos</h2>
+        <p class="fine" style="margin:0"><strong>Ejemplo ilustrativo - generado con IA.</strong> Las 5 fotos disponibles y el video vertical fueron generados con IA para este book de muestra; las 3 escenas faltantes muestran el recuadro punteado. El nombre, el precio, la capacidad y los servicios de la cabaña son datos de ejemplo. Mapa embebido: Google Maps.</p>
+      </section>
+    </div>
+
+    <!-- Tarjeta de precio fija lateral -->
+    <aside class="side">
+      <div class="card" style="position:sticky;top:92px">
+        <div class="price">$70.000 <small>por noche</small></div>
+        <p class="fine">Precio de ejemplo.</p>
+        <p class="fine" style="margin-top:-8px;color:var(--ink);font-weight:600">Los precios, la seña, las formas de pago y las devoluciones los define y acuerda cada dueño directamente con quien reserva.</p>
+        <a class="btn" href="https://wa.me/5491130730800?text=Hola%2C%20quisiera%20consultar%20por%20Caba%C3%B1a%20Arroyo%20del%20Sauce%20(dato%20de%20ejemplo)." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        <a class="btn alt" href="#video-muestra">Ver video vertical</a>
+        <a class="btn alt" href="#redes">Ver redes</a>
+        <button class="btn alt" type="button" data-wa style="margin-top:10px">Cómo funciona este botón</button>
+        <div id="msg" role="status">En tu web, el botón naranja abre directamente tu WhatsApp (5491130730800 en esta muestra) con un mensaje listo para consultar disponibilidad.</div>
+        <p class="fine" style="margin-top:16px;margin-bottom:0">Sin comisión por reserva: tratás directo con el dueño.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="cta" id="redes">
+    <div class="wrap">
+      <h2>¿Tenés una cabaña o una quinta? Te armamos una web así.</h2>
+      <p>Con tus fotos, tu precio y tu WhatsApp. La ves antes de pagar. Es el trabajo de Tu Estadía, un proyecto de El Pentágono Digital.</p>
+      <p style="color:#FFFFFF;font-weight:800;margin:0 0 10px">WhatsApp 11 3073-0800</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/tuestadia.ar" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597577562606" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.tiktok.com/@tu.estadia" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.youtube.com/@tuestadia_ar" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://t.me/tuestadia_ar" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://wa.me/5491130730800" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <p style="font-size:16px;margin-top:14px">Estos botones llevan a las redes de Tu Estadía. En tu web van con tus cuentas.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <strong>Web armada por Tu Estadía, un proyecto de El Pentágono Digital</strong><br>
+      Ejemplo ilustrativo - generado con IA · Cabaña, nombre, precio, capacidad y servicios son datos de ejemplo.
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <script>
+    // Aviso informativo de cómo funciona el botón en la tarjeta fija
+    document.querySelectorAll('[data-wa]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = document.getElementById('msg');
+        m.style.display = 'block';
+        m.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
+    });
+
+    // Pestañas "Qué hay cerca"
+    document.querySelectorAll('.tb').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.tb').forEach(function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        document.getElementById('t-delta').hidden = b.dataset.t !== 'delta';
+        document.getElementById('t-quinta').hidden = b.dataset.t !== 'quinta';
+      });
+    });
+
+    // Calculadora de fase de la luna
+    (function () {
+      var d = document.getElementById('mdate');
+      if (!d) return;
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      var t = new Date();
+      d.value = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+      function upd() {
+        var p = d.value.split('-');
+        if (p.length < 3) return;
+        var ms = Date.UTC(+p[0], +p[1] - 1, +p[2], 20, 0, 0);
+        var days = (ms - Date.UTC(2000, 0, 6, 18, 14, 0)) / 86400000;
+        var syn = 29.530588853;
+        var ph = ((days % syn) + syn) % syn / syn;
+        var f = (1 - Math.cos(2 * Math.PI * ph)) / 2;
+        var q = ph <= 0.5 ? ph : 1 - ph;
+        var c = Math.cos(2 * Math.PI * q);
+        var rx = Math.abs(40 * c).toFixed(2);
+        var cx = 50, r = 40;
+        var path = 'M ' + cx + ' ' + (50 - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + cx + ' ' + (50 + r) + ' A ' + rx + ' ' + r + ' 0 0 ' + (c > 0 ? 0 : 1) + ' ' + cx + ' ' + (50 - r) + ' Z';
+        var lit = document.getElementById('mlit');
+        lit.setAttribute('d', path);
+        lit.setAttribute('transform', ph <= 0.5 ? '' : 'translate(100 0) scale(-1 1)');
+        var n, m;
+        if (ph < 0.03 || ph >= 0.97) { n = 'Luna nueva'; m = 'Noche muy oscura: ideal para mirar las estrellas.'; }
+        else if (ph < 0.22) { n = 'Luna creciente'; m = 'Se ve una uña de luna al atardecer.'; }
+        else if (ph < 0.28) { n = 'Cuarto creciente'; m = 'Media luna en las primeras horas de la noche.'; }
+        else if (ph < 0.47) { n = 'Gibosa creciente'; m = 'Mucha luz de luna hasta pasada la medianoche.'; }
+        else if (ph < 0.53) { n = 'Luna llena'; m = 'Noche clara: el río se ve plateado.'; }
+        else if (ph < 0.72) { n = 'Gibosa menguante'; m = 'Sale tarde, con buena luz de madrugada.'; }
+        else if (ph < 0.78) { n = 'Cuarto menguante'; m = 'Media luna que sale pasada la medianoche.'; }
+        else { n = 'Luna menguante'; m = 'Casi sin luna al anochecer; sale de madrugada.'; }
+        document.getElementById('mname').textContent = n;
+        document.getElementById('mdesc').textContent = m;
+        document.getElementById('mpct').textContent = 'Parte iluminada: ' + Math.round(f * 100) + ' %. Valor aproximado.';
+      }
+      d.addEventListener('input', upd);
+      upd();
+    })();
+
+    // Generador dinámico de recorrido en Google Maps
+    (function () {
+      var o = document.getElementById('orig');
+      var l = document.getElementById('rlink');
+      if (!o || !l) return;
+      o.addEventListener('input', function () {
+        var base = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Estación Fluvial Tigre') + '&travelmode=transit';
+        l.href = o.value.trim() ? base + '&origin=' + encodeURIComponent(o.value.trim()) : base;
+      });
+    })();
+
+    // Probador local de fotos
+    (function () {
+      var f = document.getElementById('pfiles');
+      var g = document.getElementById('pgrid');
+      var n = document.getElementById('pnote');
+      if (!f || !g) return;
+      f.addEventListener('change', function () {
+        g.innerHTML = '';
+        var a = Array.prototype.slice.call(f.files || []).filter(function (x) { return /^image\//.test(x.type); }).slice(0, 12);
+        if (!a.length) { n.textContent = 'No se eligió ninguna foto.'; return; }
+        a.forEach(function (x, i) {
+          var im = document.createElement('img');
+          im.alt = 'Tu foto ' + (i + 1);
+          im.src = URL.createObjectURL(x);
+          g.appendChild(im);
+        });
+        n.textContent = 'Así se verían ' + a.length + ' foto' + (a.length > 1 ? 's' : '') + ' en tu web. Se ven solo en tu pantalla; no se suben a ningún lado.';
+      });
+    })();
+
+    // Lightbox para ver las fotos ampliadas
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var lbi = document.getElementById('lightbox-img');
+      var lbc = document.getElementById('lightbox-cap');
+      var closeBtn = document.getElementById('lightbox-close');
+      function openLb(src, title) {
+        lbi.src = src;
+        lbi.alt = title;
+        lbc.textContent = title;
+        lb.classList.add('open');
+      }
+      function closeLb() {
+        lb.classList.remove('open');
+        lbi.src = '';
+      }
+      document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openLb(el.dataset.lightbox, el.dataset.title || '');
+        });
+      });
+      closeBtn.addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLb();
+      });
+    })();
+  </script>
+</body>
+</html>
